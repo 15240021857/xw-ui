@@ -1,0 +1,23 @@
+---
+description: 组件抽取与封装规范：何时抽、怎么封、API 怎么设计
+alwaysApply: true
+---
+
+# 组件抽取与封装
+
+## 何时抽取
+抽：≥2 个系统会用，或同一模式出现 ≥3 次，且可配置而不是拷贝改字段
+不抽：一次性页面、强绑定单一接口 / 权限 / 路由、只是给 EP 换个名字
+不抽进库：GIS 设备详情 Tab、电压等级枚举、厂家插件
+
+## 怎么封装
+- 数据由使用方注入（props / v-model）；组件不发请求
+- 请求型白名单仅 `XwDictSelect`、`XwUpload`，只注入 getter/`request`，禁止写死 URL / OSS SDK
+- `XwPlayer` 注入地址或 `connect()`；`XwPointCloud` 用 `registerLoader`；`XwMap` 只封壳，卡片/详情走 slot
+- 变化用 props/slots，禁止为某业务写行业 if/else
+- 样式走 CSS 变量 + `useNamespace('xw-xxx')`
+- 基础组件禁止 `import 'element-plus'`
+
+## API
+- 组件名 `XwXxx`，文件 `xw-xxx`，事件 `update:modelValue` + 语义化 emits
+- 业务差异用 `fieldMap`，不用平行字段名

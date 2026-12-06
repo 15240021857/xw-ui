@@ -1,0 +1,26 @@
+---
+description: Vue3 / TS / 样式 / 文档编码规范
+globs: packages/**/*.{vue,ts,tsx,scss},docs/**/*.{vue,md,ts},play/**/*.{vue,ts}
+alwaysApply: false
+---
+
+# 编码规范
+
+## Vue / TS
+- `<script setup lang="ts">`；props/emits 显式类型；禁止 `any`（不行用 `unknown`）
+- 组合式 API；逻辑 ≥30 行抽 composable；禁止 Options API
+- 单向数据流，不直接 mutate props
+
+## 命名
+- 组件 `XwProTable`，class `xw-pro-table`，事件 `page-change`
+- 文件 kebab-case；hooks `useXxx`；utils 小驼峰纯函数（storage 除外）
+
+## 样式
+- SCSS + BEM；颜色 / 圆角 / 字号只引用 `@xw-ui/theme` 变量
+- 默认紧凑（表格 small，字号 12/14）
+- 不写全局选择器污染 EP
+
+## 质量
+- 公开函数有单测；组件测关键路径
+- 文档 Demo 必须可运行；API 用表格列出 props / emits / slots
+- 给大家看的是 VitePress `docs/`；`play/` 不部署

@@ -1,0 +1,94 @@
+{
+  "name": "@xw-ui/components",
+  "version": "0.1.0",
+  "description": "xw-ui 组件：基础 / EP 增强 / 业务",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./player": {
+      "types": "./src/business/player/index.ts",
+      "import": "./src/business/player/index.ts",
+      "default": "./src/business/player/index.ts"
+    },
+    "./point-cloud": {
+      "types": "./src/business/point-cloud/index.ts",
+      "import": "./src/business/point-cloud/index.ts",
+      "default": "./src/business/point-cloud/index.ts"
+    },
+    "./map": {
+      "types": "./src/business/map/index.ts",
+      "import": "./src/business/map/index.ts",
+      "default": "./src/business/map/index.ts"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build"
+  },
+  "publishConfig": {
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./player": {
+        "types": "./dist/player.d.ts",
+        "import": "./dist/player.js",
+        "default": "./dist/player.js"
+      },
+      "./point-cloud": {
+        "types": "./dist/point-cloud.d.ts",
+        "import": "./dist/point-cloud.js",
+        "default": "./dist/point-cloud.js"
+      },
+      "./map": {
+        "types": "./dist/map.d.ts",
+        "import": "./dist/map.js",
+        "default": "./dist/map.js"
+      },
+      "./style.css": "./dist/style.css"
+    }
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "element-plus": "^2.9.0",
+    "three": "^0.170.0",
+    "ol": "^10.0.0",
+    "mpegts.js": "^1.7.0",
+    "hls.js": "^1.5.0"
+  },
+  "peerDependenciesMeta": {
+    "three": { "optional": true },
+    "ol": { "optional": true },
+    "mpegts.js": { "optional": true },
+    "hls.js": { "optional": true }
+  },
+  "dependencies": {
+    "@xw-ui/hooks": "workspace:*",
+    "@xw-ui/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "sass": "^1.83.0",
+    "vite": "^6.0.6",
+    "vite-plugin-dts": "^4.5.0",
+    "vue": "^3.5.13"
+  }
+}

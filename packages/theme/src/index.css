@@ -1,0 +1,49 @@
+/**
+ * xw-ui 主题 Token。必须在 element-plus/dist/index.css 之后引入，才能盖住默认蓝。
+ * 主色与 VitePress 品牌色一致：#0d9488。
+ */
+:root {
+  /* 主色：电网 / 新能源工业青绿 */
+  --xw-color-primary: #0d9488;
+  --xw-color-primary-light: #14b8a6;
+  --xw-color-primary-dark: #0f766e;
+
+  /* 告警四色：紧急 / 重要 / 次要 / 提示 */
+  --xw-alarm-critical: #dc2626;
+  --xw-alarm-major: #ea580c;
+  --xw-alarm-minor: #ca8a04;
+  --xw-alarm-info: #2563eb;
+
+  /* 运行状态：运行 / 待机 / 故障 / 离线 / 告警 */
+  --xw-status-running: #16a34a;
+  --xw-status-standby: #64748b;
+  --xw-status-fault: #dc2626;
+  --xw-status-offline: #94a3b8;
+  --xw-status-alarm: #ea580c;
+
+  /* 密度：运维后台一屏看更多 */
+  --xw-font-size-sm: 12px;
+  --xw-font-size: 14px;
+  --xw-radius: 4px;
+  --xw-text: #0f172a;
+  --xw-text-secondary: #64748b;
+  --xw-border: #e2e8f0;
+  --xw-bg: #ffffff;
+
+  /* Element Plus 主色及 hover / 浅底 / 描边，按钮、表单、分页共用 */
+  --el-color-primary: #0d9488;
+  --el-color-primary-rgb: 13, 148, 136;
+  --el-color-primary-dark-2: #0a766d;
+  --el-color-primary-light-3: #56b4ac;
+  --el-color-primary-light-5: #86c9c4;
+  --el-color-primary-light-7: #b6dfdb;
+  --el-color-primary-light-8: #cfeae7;
+  --el-color-primary-light-9: #e7f4f3;
+}
+
+html.dark {
+  --xw-text: #e2e8f0;
+  --xw-text-secondary: #94a3b8;
+  --xw-border: #334155;
+  --xw-bg: #0f172a;
+}

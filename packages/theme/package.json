@@ -1,0 +1,22 @@
+{
+  "name": "@xw-ui/theme",
+  "version": "0.1.0",
+  "description": "xw-ui 设计 Token：主色、告警四色、状态色、密度",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node ./build.mjs"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.css",
+      "./index.css": "./dist/index.css"
+    }
+  }
+}

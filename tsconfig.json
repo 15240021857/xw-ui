@@ -1,0 +1,13 @@
+{
+  "extends": "./internal/tsconfig/base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@xw-ui/components": ["packages/components/src/index.ts"],
+      "@xw-ui/hooks": ["packages/hooks/src/index.ts"],
+      "@xw-ui/utils": ["packages/utils/src/index.ts"]
+    }
+  },
+  "include": ["packages/**/*", "play/src/**/*", "docs/**/*", "vitest.config.ts"],
+  "exclude": ["**/dist/**", "**/node_modules/**"]
+}
