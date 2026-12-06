@@ -1,7 +1,26 @@
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitepress'
+
+const require = createRequire(import.meta.url)
+
+/**
+ * 停掉 VitePress 自带 Vite 5 的 esbuild 长驻进程，避免构建结束后留下 esbuild.exe。
+ */
+async function stopBundledEsbuild() {
+  const vitepressPkg = require.resolve('vitepress/package.json')
+  const vitePkg = require.resolve('vite/package.json', {
+    paths: [path.dirname(vitepressPkg)],
+  })
+  const esbuildEntry = require.resolve('esbuild', {
+    paths: [path.dirname(vitePkg)],
+  })
+  const esbuild = await import(pathToFileURL(esbuildEntry).href)
+  await esbuild.stop?.()
+}
 
 function findRepoRoot(start: string) {
   let dir = start
@@ -28,6 +47,13 @@ const worldKey = env.world_key || process.env.WORLD_KEY || process.env.world_key
 export default defineConfig({
   title: 'xw-ui',
   description: '新能源 / 电网 / 物联网中台组件库',
+  async buildEnd() {
+    await stopBundledEsbuild()
+    // 停掉 esbuild 后，Node 22 上 stdout/stderr 管道仍占着事件循环。日志写完再退出。
+    setImmediate(() => {
+      process.exit(0)
+    })
+  },
   lang: 'zh-CN',
   base: docsBase,
   lastUpdated: true,
